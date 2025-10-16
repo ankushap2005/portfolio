@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MatruMitra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Simple style to hide elements */
+        .hidden {
+            display: none;
+        }
+        /* Style for modal scrollbar */
+        #add-patient-modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        #add-patient-modal-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        #add-patient-modal-content::-webkit-scrollbar-thumb {
+            background: #c4b5fd;
+            border-radius: 4px;
+        }
+        #add-patient-modal-content::-webkit-scrollbar-thumb:hover {
+            background: #a78bfa;
+        }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- Login Page -->
+    <div id="login-page" class="min-h-screen flex bg-white">
+        <!-- Left Pane: Form -->
+        <div class="w-full md:w-1/2 flex flex-col justify-center items-center p-8 sm:p-12">
+            <div class="w-full max-w-md">
+                <div class="flex items-center gap-3 mb-8">
+                    <svg class="h-8 w-8 text-purple-600" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1" opacity="0.6"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1" opacity="0.6"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                    <h1 class="text-2xl font-bold text-gray-800">MatruMitra</h1>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-gray-900">Welcome back</h2>
+                <p class="mt-2 text-gray-500">Please enter your details</p>
+    
+                <form id="login-form" class="mt-8 space-y-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="email-address" class="text-sm font-medium text-gray-700">Email address</label>
+                            <input id="email-address" name="email" type="email" required class="mt-1 relative block w-full px-3 py-2 bg-white text-gray-900 placeholder-gray-400 border border-gray-300 rounded-md focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label for="password" class="text-sm font-medium text-gray-700">Password</label>
+                            <input id="password" name="password" type="password" required class="mt-1 relative block w-full px-3 py-2 bg-white text-gray-900 placeholder-gray-400 border border-gray-300 rounded-md focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm" placeholder="Enter your password">
+                        </div>
+                    </div>
+    
+                    <div class="space-y-4 pt-4">
+                        <button type="submit" class="group relative flex justify-center w-full px-4 py-2 text-sm font-medium text-white bg-purple-600 border border-transparent rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">Sign in</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Right Pane: Illustration -->
+        <div class="hidden md:flex w-1/2 bg-purple-50 flex-col justify-center items-center p-12 text-center">
+            <svg viewBox="0 0 500 500" class="w-full h-auto max-w-lg">
+                <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#A78BFA;stop-opacity:1"></stop><stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1"></stop></linearGradient></defs>
+                <circle cx="250" cy="250" r="200" fill="rgba(237, 233, 254, 0.5)"></circle><path d="M 100 100 Q 250 50, 400 100 L 400 400 Q 250 450, 100 400 Z" fill="rgba(221, 214, 254, 0.6)"></path>
+                <g transform="translate(150, 150)"><circle cx="50" cy="80" r="40" fill="url(#grad1)"></circle><path d="M 50 120 C 20 180, 80 180, 50 220" fill="url(#grad1)" stroke="none"></path><circle cx="150" cy="120" r="30" fill="#EDE9FE"></circle><path d="M 150 150 C 130 200, 170 200, 150 230" fill="#EDE9FE" stroke="none"></path><path d="M 100 120 C 80 100, 120 100, 100 140 C 120 160, 80 160, 100 120" fill="#F43F5E" stroke="#fff" stroke-width="2"><animateTransform attributeName="transform" type="scale" values="1; 1.2; 1" begin="0s" dur="2s" repeatCount="indefinite"></animateTransform></path></g>
+                <path d="M380 80 L420 80 L420 110 L390 110 L380 120 Z" fill="white" stroke="#C4B5FD" stroke-width="2"></path><circle cx="400" cy="95" r="3" fill="#A78BFA"></circle><circle cx="100" cy="400" r="25" fill="white" stroke="#C4B5FD" stroke-width="2"></circle><path d="M85 400 A 20 20 0 0 1 115 400" stroke="#A78BFA" stroke-width="1.5" fill="none"></path><path d="M100 385 L 100 415" stroke="#A78BFA" stroke-width="1.5" fill="none"></path><text x="420" y="400" fill="#C4B5FD" font-size="20">+</text><text x="80" y="120" fill="#C4B5FD" font-size="16">x</text><text x="450" y="250" fill="#C4B5FD" font-size="16">o</text>
+            </svg>
+            <div class="mt-8 max-w-md">
+                <h3 class="text-2xl font-bold text-gray-800">"The best way to find yourself is to lose yourself in the service of others."</h3>
+                <p class="mt-2 text-gray-600">- Mahatma Gandhi</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="hidden h-screen font-sans">
+        <!-- Sidebar -->
+        <div class="hidden md:flex flex-col w-64 bg-white border-r border-gray-200">
+            <div class="flex items-center justify-center h-20 border-b gap-2">
+                <svg class="h-8 w-8 text-purple-600" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1" opacity="0.6"></rect><rect x="3" y="14" width="7" height="7" rx="1" opacity="0.6"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                <div class="text-2xl font-bold text-purple-600">MatruMitra</div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-2">
+                <nav>
+                    <a href="#" class="flex items-center px-4 py-3 text-sm font-medium transition-colors duration-200 text-gray-600 hover:bg-gray-200 hover:text-gray-800 rounded-lg">
+                        <svg class="h-6 w-6 shrink-0" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        <span class="ml-3">Home</span>
+                    </a>
+                    <a href="#" class="flex items-center px-4 py-3 text-sm font-medium transition-colors duration-200 text-gray-600 hover:bg-gray-200 hover:text-gray-800 rounded-lg">
+                        <svg class="h-6 w-6 shrink-0" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        <span class="ml-3">About MatruMitra</span>
+                    </a>
+                     <div>
+                        <button id="people-menu-button" type="button" class="flex items-center w-full px-4 py-3 text-sm font-medium text-left text-gray-600 transition-colors duration-200 hover:bg-gray-200 hover:text-gray-800 rounded-lg focus:outline-none">
+                            <svg class="h-6 w-6 shrink-0" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <span class="ml-3 flex-1">People</span>
+                            <svg id="people-menu-chevron" class="w-5 h-5 ml-auto transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div id="people-submenu" class="pl-8 space-y-1 mt-1">
+                             <a href="#" class="block px-4 py-2 text-sm font-medium bg-purple-600 text-white rounded-lg">
+                                Search people
+                            </a>
+                            <a href="#" id="add-people-submenu-link" class="block px-4 py-2 text-sm font-medium text-gray-600 transition-colors duration-200 hover:bg-gray-200 hover:text-gray-800 rounded-lg">
+                                Add people
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+            <div class="p-4 border-t">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-purple-200 flex items-center justify-center text-purple-600 font-bold">V</div>
+                    <div class="ml-3">
+                        <p class="text-sm font-semibold text-gray-800">Volunteer</p>
+                        <button id="logout-button" class="flex items-center text-xs text-gray-500 hover:text-purple-600">Logout
+                            <svg class="h-6 w-6 shrink-0" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="flex items-center justify-between h-20 px-8 bg-white border-b border-gray-200">
+                <h1 class="text-2xl font-bold text-gray-800">Community Outreach</h1>
+                <div class="relative hidden md:block">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <input type="text" placeholder="Search..." class="w-full py-2 pl-10 pr-4 text-gray-900 bg-white border border-gray-200 rounded-lg focus:outline-none focus:bg-white focus:border-purple-500">
+                </div>
+            </header>
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-4 md:p-8">
+                <div class="max-w-7xl mx-auto">
+                    <div class="mb-6 bg-white p-4 rounded-lg shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                            <div class="relative flex-1">
+                                <input id="search-input" type="text" placeholder="Search by name, phone or ID..." class="w-full pl-10 pr-4 py-2 bg-white text-gray-900 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="sync-data-button" class="px-4 py-2 border border-purple-500 text-purple-500 rounded-lg hover:bg-purple-50 transition-colors">Sync Online</button>
+                                <button id="add-person-button" class="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                                    <svg class="h-5 w-5" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    Add Person
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-1 bg-white rounded-lg shadow-sm overflow-hidden">
+                            <div id="patient-list-container" class="flex flex-col h-full"></div>
+                        </div>
+                        <div class="lg:col-span-2 bg-white rounded-lg shadow-sm" id="patient-detail-container"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Add Patient Modal -->
+    <div id="add-patient-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex justify-center items-center p-4">
+        <div id="add-patient-modal-content" class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+            <div class="p-6 border-b">
+                <h2 class="text-xl font-semibold">Add New Patient</h2>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="border-b border-gray-200">
+                <nav id="modal-tabs" class="flex space-x-4 px-6 -mb-px" aria-label="Tabs">
+                    <button data-step="1" class="modal-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-purple-600 text-purple-600">1. Demographics</button>
+                    <button data-step="2" class="modal-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">2. Medical History</button>
+                    <button data-step="3" class="modal-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">3. Consents & Docs</button>
+                </nav>
+            </div>
+
+            <form id="add-patient-form" class="flex-1 overflow-y-auto">
+                <div class="p-6">
+                    <!-- Step 1: Demographics -->
+                    <div id="step-1" class="step-panel">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div><label for="firstName" class="block text-sm font-medium text-gray-700">First Name *</label><input type="text" name="firstName" id="firstName" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm" required></div>
+                            <div><label for="middleName" class="block text-sm font-medium text-gray-700">Middle Name</label><input type="text" name="middleName" id="middleName" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm"></div>
+                            <div><label for="lastName" class="block text-sm font-medium text-gray-700">Last Name *</label><input type="text" name="lastName" id="lastName" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm" required></div>
+                            <div><label for="dob" class="block text-sm font-medium text-gray-700">Date of Birth *</label><input type="date" name="dob" id="dob" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm" required></div>
+                            <div><label for="age" class="block text-sm font-medium text-gray-700">Age</label><input type="number" name="age" id="age" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm bg-gray-50" readonly></div>
+                            <div><label for="gender" class="block text-sm font-medium text-gray-700">Gender *</label><select name="gender" id="gender" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm"><option>Female</option><option>Male</option><option>Other</option></select></div>
+                            <div><label for="phone" class="block text-sm font-medium text-gray-700">Mobile Number *</label><input type="tel" name="phone" id="phone" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm" required></div>
+                            <div><label for="email" class="block text-sm font-medium text-gray-700">Email Address</label><input type="email" name="email" id="email" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm"></div>
+                            <div><label for="patientPhoto" class="block text-sm font-medium text-gray-700">Patient Photo</label><input type="file" name="patientPhoto" id="patientPhoto" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100"></div>
+                            <div class="md:col-span-3"><label for="address" class="block text-sm font-medium text-gray-700">Street Address</label><input type="text" name="address" id="address" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm"></div>
+                            <div><label for="city" class="block text-sm font-medium text-gray-700">City *</label><input type="text" name="city" id="city" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm" required></div>
+                            <div><label for="state" class="block text-sm font-medium text-gray-700">State *</label><input type="text" name="state" id="state" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm" required></div>
+                            <div><label for="pincode" class="block text-sm font-medium text-gray-700">Pincode *</label><input type="text" name="pincode" id="pincode" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm" required></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Medical History -->
+                    <div id="step-2" class="step-panel hidden">
+                         <div class="space-y-6">
+                            <div><label for="bloodGroup" class="block text-sm font-medium text-gray-700">Blood Group</label><select name="bloodGroup" id="bloodGroup" class="mt-1 block w-full md:w-1/3 bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option></select></div>
+                            <div><label for="allergies" class="block text-sm font-medium text-gray-700">Known Allergies *</label><textarea name="allergies" id="allergies" rows="3" placeholder="e.g., Penicillin, Pollen" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm"></textarea>
+                                <div class="flex items-center mt-2"><input id="noAllergies" name="noAllergies" type="checkbox" class="h-4 w-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"><label for="noAllergies" class="ml-2 block text-sm text-gray-900">No Known Allergies</label></div>
+                            </div>
+                            <div><label for="medications" class="block text-sm font-medium text-gray-700">Current Medications</label><textarea name="medications" id="medications" rows="3" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm"></textarea></div>
+                            <div><label for="pastHistory" class="block text-sm font-medium text-gray-700">Past Medical History</label><textarea name="pastHistory" id="pastHistory" rows="3" placeholder="e.g., Diabetes, Hypertension" class="mt-1 block w-full bg-white text-gray-900 border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm"></textarea></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Consents & Docs -->
+                    <div id="step-3" class="step-panel hidden">
+                        <div class="space-y-6">
+                            <div><label for="govId" class="block text-sm font-medium text-gray-700">Upload Government ID (Aadhaar, Voter ID)</label><input type="file" name="govId" id="govId" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100"></div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-700">Consent Forms</h4>
+                                <div class="mt-2 space-y-2">
+                                    <div class="flex items-center"><input id="consentTreatment" name="consentTreatment" type="checkbox" class="h-4 w-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"><label for="consentTreatment" class="ml-2 block text-sm text-gray-900">Consent to Treatment Signed</label></div>
+                                    <div class="flex items-center"><input id="privacyPolicy" name="privacyPolicy" type="checkbox" class="h-4 w-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"><label for="privacyPolicy" class="ml-2 block text-sm text-gray-900">Privacy Policy Acknowledged</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-6 py-4 bg-gray-50 border-t flex justify-end gap-3">
+                    <button type="button" id="modal-cancel-button" class="px-4 py-2 bg-white border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">Cancel</button>
+                    <button type="button" id="modal-prev-button" class="px-4 py-2 bg-white border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">Previous</button>
+                    <button type="button" id="modal-next-button" class="px-4 py-2 bg-purple-600 border border-transparent rounded-md text-sm font-medium text-white hover:bg-purple-700">Next</button>
+                    <button type="submit" id="modal-save-button" class="px-4 py-2 bg-purple-600 border border-transparent rounded-md text-sm font-medium text-white hover:bg-purple-700">Save Patient</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- STATE MANAGEMENT ---
+        let state = {
+            patients: [],
+            selectedPatient: null,
+            searchTerm: '',
+            modalCurrentStep: 1,
+        };
+
+        // --- DOM ELEMENTS ---
+        const loginPage = document.getElementById('login-page');
+        const dashboardPage = document.getElementById('dashboard-page');
+        const loginForm = document.getElementById('login-form');
+        const logoutButton = document.getElementById('logout-button');
+        const patientListContainer = document.getElementById('patient-list-container');
+        const patientDetailContainer = document.getElementById('patient-detail-container');
+        const searchInput = document.getElementById('search-input');
+        const syncDataButton = document.getElementById('sync-data-button');
+        const addPersonButton = document.getElementById('add-person-button');
+        const peopleMenuButton = document.getElementById('people-menu-button');
+        const peopleSubmenu = document.getElementById('people-submenu');
+        const peopleMenuChevron = document.getElementById('people-menu-chevron');
+        const addPeopleSubmenuLink = document.getElementById('add-people-submenu-link');
+
+        // Modal Elements
+        const addPatientModal = document.getElementById('add-patient-modal');
+        const addPatientForm = document.getElementById('add-patient-form');
+        const modalCancelButton = document.getElementById('modal-cancel-button');
+        const modalPrevButton = document.getElementById('modal-prev-button');
+        const modalNextButton = document.getElementById('modal-next-button');
+        const modalSaveButton = document.getElementById('modal-save-button');
+        const modalTabs = document.querySelectorAll('.modal-tab');
+        const stepPanels = document.querySelectorAll('.step-panel');
+        const dobInput = document.getElementById('dob');
+        const ageInput = document.getElementById('age');
+        const noAllergiesCheckbox = document.getElementById('noAllergies');
+        const allergiesTextarea = document.getElementById('allergies');
+
+
+        // --- LOCAL STORAGE SERVICE ---
+        const PATIENTS_KEY = 'matruMitraPatients';
+
+        const getPatients = () => {
+            try {
+                const patientsJson = localStorage.getItem(PATIENTS_KEY);
+                return patientsJson ? JSON.parse(patientsJson) : [];
+            } catch (error) {
+                console.error("Error retrieving patients from localStorage", error);
+                return [];
+            }
+        };
+
+        const savePatient = (patient) => {
+            const patients = getPatients();
+            const existingIndex = patients.findIndex(p => p.id === patient.id);
+            if (existingIndex > -1) {
+                patients[existingIndex] = patient;
+            } else {
+                patients.push(patient);
+            }
+            localStorage.setItem(PATIENTS_KEY, JSON.stringify(patients));
+            return patients;
+        };
+        
+        const clearAllData = () => {
+            try {
+                const patients = getPatients();
+                // This is where you would add backend API integration later.
+                console.log("Syncing data to server:", patients);
+                localStorage.removeItem(PATIENTS_KEY);
+            } catch(error) {
+                console.error("Error during data sync and clear", error);
+            }
+        };
+
+
+        // --- RENDER FUNCTIONS ---
+        const renderPatientList = () => {
+            const filteredPatients = state.patients.filter(p =>
+                p.fullName.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
+                p.phone.includes(state.searchTerm) ||
+                p.id.toLowerCase().includes(state.searchTerm.toLowerCase())
+            );
+
+            let content;
+            if (filteredPatients.length === 0) {
+                content = `
+                    <div class="p-4 border-b"><h2 class="text-lg font-semibold text-gray-800">People (0)</h2></div>
+                    <div class="p-6 text-center text-gray-500">
+                        <p>No people saved locally.</p>
+                        <p class="text-sm mt-1">Click 'Add Person' to get started.</p>
+                    </div>`;
+            } else {
+                const listItems = filteredPatients.map(patient => `
+                    <li data-patient-id="${patient.id}" class="patient-list-item p-4 cursor-pointer border-l-4 ${
+                        state.selectedPatient?.id === patient.id
+                        ? 'bg-purple-50 border-purple-500'
+                        : 'border-transparent hover:bg-gray-100'
+                    }">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-semibold text-gray-800">${patient.fullName} <span class="text-sm font-normal text-gray-500">(${patient.id.substring(0,6)})</span></p>
+                                <p class="text-sm text-gray-600">${patient.phone} &bull; ${patient.city || 'N/A'}</p>
+                            </div>
+                            <span class="text-sm text-gray-500">${patient.gender}</span>
+                        </div>
+                    </li>
+                `).join('');
+
+                content = `
+                    <div class="p-4 border-b"><h2 class="text-lg font-semibold text-gray-800">People (${filteredPatients.length})</h2></div>
+                    <div class="overflow-y-auto"><ul>${listItems}</ul></div>
+                `;
+            }
+            patientListContainer.innerHTML = content;
+            
+            document.querySelectorAll('.patient-list-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const patientId = item.getAttribute('data-patient-id');
+                    handleSelectPatient(patientId);
+                });
+            });
+        };
+        
+        const renderPatientDetail = () => {
+            if (!state.selectedPatient) {
+                patientDetailContainer.innerHTML = `<div class="flex items-center justify-center h-full p-8"><p class="text-gray-500">Select a person to view details.</p></div>`;
+                return;
+            }
+            const p = state.selectedPatient;
+            patientDetailContainer.innerHTML = `
+                <div class="p-6 h-full">
+                    <div class="border-b pb-4 mb-4">
+                        <h3 class="text-xl font-semibold leading-6 text-gray-900">${p.fullName}</h3>
+                        <p class="mt-1 max-w-2xl text-sm text-gray-500">Personal Details</p>
+                    </div>
+                    <dl class="space-y-2">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2"><dt class="text-sm font-medium text-gray-500">ID</dt><dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">${p.id || 'N/A'}</dd></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2"><dt class="text-sm font-medium text-gray-500">Phone</dt><dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">${p.phone || 'N/A'}</dd></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2"><dt class="text-sm font-medium text-gray-500">Address</dt><dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">${[p.address, p.city, p.state, p.pincode].filter(Boolean).join(', ') || 'N/A'}</dd></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2"><dt class="text-sm font-medium text-gray-500">Age</dt><dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">${p.age || 'N/A'}</dd></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2"><dt class="text-sm font-medium text-gray-500">Gender</dt><dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">${p.gender || 'N/A'}</dd></div>
+                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2"><dt class="text-sm font-medium text-gray-500">Allergies</dt><dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">${p.allergies || 'None'}</dd></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2"><dt class="text-sm font-medium text-gray-500">Medications</dt><dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2 whitespace-pre-wrap">${p.medications || 'None'}</dd></div>
+                    </dl>
+                </div>
+            `;
+        };
+        
+        const render = () => {
+            renderPatientList();
+            renderPatientDetail();
+        };
+
+        // --- EVENT HANDLERS ---
+        const handleLogin = (event) => {
+            event.preventDefault();
+            sessionStorage.setItem('isLoggedIn', 'true');
+            loginPage.classList.add('hidden');
+            dashboardPage.classList.remove('hidden');
+            dashboardPage.classList.add('flex');
+            state.patients = getPatients();
+            render();
+        };
+
+        const handleLogout = () => {
+            sessionStorage.removeItem('isLoggedIn');
+            loginPage.classList.remove('hidden');
+            dashboardPage.classList.add('hidden');
+            dashboardPage.classList.remove('flex');
+            state = { patients: [], selectedPatient: null, searchTerm: '', modalCurrentStep: 1 };
+        };
+
+        const handleSelectPatient = (patientId) => {
+            state.selectedPatient = state.patients.find(p => p.id === patientId) || null;
+            render();
+        };
+
+        const handleSearch = (event) => {
+            state.searchTerm = event.target.value;
+            renderPatientList();
+        };
+
+        const handleSyncData = () => {
+             if (state.patients.length === 0) {
+                alert("No local data to sync.");
+                return;
+            }
+            alert(`Simulating sync of ${state.patients.length} records. In a real app, this data would be sent to a server.`);
+            clearAllData();
+            state.patients = [];
+            state.selectedPatient = null;
+            alert("Local data cleared after sync.");
+            render();
+        };
+        
+        const handleTogglePeopleMenu = () => {
+            peopleSubmenu.classList.toggle('hidden');
+            peopleMenuChevron.classList.toggle('rotate-180');
+        };
+        
+        // --- MODAL LOGIC ---
+        const updateStepUI = () => {
+            const TOTAL_STEPS = 3;
+            stepPanels.forEach((panel, index) => {
+                panel.classList.toggle('hidden', index + 1 !== state.modalCurrentStep);
+            });
+
+            modalTabs.forEach(tab => {
+                const step = parseInt(tab.dataset.step);
+                if (step === state.modalCurrentStep) {
+                    tab.classList.add('border-purple-600', 'text-purple-600');
+                    tab.classList.remove('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                } else {
+                    tab.classList.remove('border-purple-600', 'text-purple-600');
+                    tab.classList.add('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                }
+            });
+
+            modalPrevButton.classList.toggle('hidden', state.modalCurrentStep === 1);
+            modalNextButton.classList.toggle('hidden', state.modalCurrentStep === TOTAL_STEPS);
+            modalSaveButton.classList.toggle('hidden', state.modalCurrentStep !== TOTAL_STEPS);
+        };
+
+        const openModal = () => {
+            addPatientForm.reset();
+            state.modalCurrentStep = 1;
+            updateStepUI();
+            addPatientModal.classList.remove('hidden');
+        };
+
+        const closeModal = () => {
+            addPatientModal.classList.add('hidden');
+        };
+
+        const handleSavePatient = (event) => {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const formProps = Object.fromEntries(formData);
+            
+            const fullName = [formProps.firstName, formProps.middleName, formProps.lastName].filter(Boolean).join(' ');
+            if (!fullName || !formProps.phone || !formProps.dob) {
+                alert("Please fill in all required fields marked with *.");
+                return;
+            }
+
+            const newPatient = {
+                id: `P-${Date.now()}`,
+                fullName: fullName,
+                ...formProps
+            };
+            
+            state.patients = savePatient(newPatient);
+            closeModal();
+            render();
+        };
+
+        const calculateAge = (dob) => {
+            if (!dob) return '';
+            const birthDate = new Date(dob);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age;
+        };
+
+
+        // --- INITIALIZATION ---
+        const init = () => {
+            // Page listeners
+            loginForm.addEventListener('submit', handleLogin);
+            logoutButton.addEventListener('click', handleLogout);
+            searchInput.addEventListener('input', handleSearch);
+            syncDataButton.addEventListener('click', handleSyncData);
+            addPersonButton.addEventListener('click', openModal);
+            peopleMenuButton.addEventListener('click', handleTogglePeopleMenu);
+            addPeopleSubmenuLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal();
+            });
+
+            // Modal Listeners
+            modalCancelButton.addEventListener('click', closeModal);
+            addPatientForm.addEventListener('submit', handleSavePatient);
+            modalNextButton.addEventListener('click', () => {
+                const TOTAL_STEPS = 3;
+                if(state.modalCurrentStep < TOTAL_STEPS) {
+                    state.modalCurrentStep++;
+                    updateStepUI();
+                }
+            });
+            modalPrevButton.addEventListener('click', () => {
+                if(state.modalCurrentStep > 1) {
+                    state.modalCurrentStep--;
+                    updateStepUI();
+                }
+            });
+             modalTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    state.modalCurrentStep = parseInt(tab.dataset.step);
+                    updateStepUI();
+                });
+            });
+            dobInput.addEventListener('change', (e) => {
+                ageInput.value = calculateAge(e.target.value);
+            });
+            noAllergiesCheckbox.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    allergiesTextarea.value = 'No Known Allergies';
+                    allergiesTextarea.disabled = true;
+                    allergiesTextarea.classList.add('bg-gray-100');
+                } else {
+                    allergiesTextarea.value = '';
+                    allergiesTextarea.disabled = false;
+                    allergiesTextarea.classList.remove('bg-gray-100');
+                }
+            });
+            
+            // Check login status on page load
+            if (sessionStorage.getItem('isLoggedIn') === 'true') {
+                loginPage.classList.add('hidden');
+                dashboardPage.classList.remove('hidden');
+                dashboardPage.classList.add('flex');
+                state.patients = getPatients();
+                render();
+            } else {
+                renderPatientDetail(); 
+            }
+        };
+
+        init();
+    });
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
